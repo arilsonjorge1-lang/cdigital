@@ -83,6 +83,29 @@
         .animate-fade-up {
             animation: fadeUp 0.3s ease forwards;
         }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #qrPrintCard, #qrPrintCard * {
+                visibility: visible;
+            }
+            #qrPrintCard {
+                position: fixed;
+                inset: 0;
+                margin: auto;
+                width: 320px;
+                height: fit-content;
+                background: #ffffff !important;
+                color: #28180E !important;
+                border: 2px solid #C6873B !important;
+                box-shadow: none !important;
+            }
+            #qrPrintCard .no-print {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 <body class="min-h-screen antialiased pb-28">
@@ -171,7 +194,7 @@
                 id="openQrBtn"
                 class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-baia-gold/40 text-baia-goldLight text-xs hover:bg-baia-gold/10 transition"
             >
-                Ver QR Code da Mesa
+                Ver QR Code do Cardápio
             </button>
         </div>
         <p class="text-[11px] text-baia-muted/70">
@@ -202,8 +225,11 @@
     <div id="cartModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
         <div class="bg-baia-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl gold-border-strong max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-fade-up">
             <div class="flex items-center justify-between px-5 py-4 border-b border-baia-gold/20">
-                <h2 class="font-serif text-2xl text-baia-cream">Seu Pedido</h2>
-                <button id="closeCartBtn" class="p-2 rounded-full text-baia-muted hover:text-baia-gold transition" aria-label="Fechar">
+                <div>
+                    <h2 class="font-serif text-2xl text-baia-cream">Seu Pedido</h2>
+                    <p class="text-xs text-baia-muted">Revise os itens antes de enviar pelo WhatsApp</p>
+                </div>
+                <button id="closeCartBtn" class="p-2 rounded-full text-baia-muted hover:text-baia-gold hover:bg-baia-bg/60 transition" aria-label="Fechar">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path d="M18 6 6 18M6 6l12 12"/>
                     </svg>
@@ -212,42 +238,48 @@
 
             <div id="cartItemsList" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>
 
-            <div class="px-5 py-4 border-t border-baia-gold/20 bg-baia-bg/65 space-y-4">
+            <div class="px-5 py-4 border-t border-baia-gold/20 bg-baia-bg/60 space-y-4">
                 <div>
                     <label for="orderNotes" class="block text-xs text-baia-muted mb-1">Observações (opcional)</label>
                     <input
                         id="orderNotes"
                         type="text"
-                        placeholder="Ex.: Mesa 03 · Sem gelo"
+                        placeholder="Ex.: Mesa 04 · Sem cebola"
                         class="w-full bg-baia-surface text-baia-cream placeholder-baia-muted/60 text-sm rounded-xl px-3.5 py-2 border border-baia-gold/25 focus:outline-none focus:border-baia-gold"
                     >
                 </div>
 
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between pt-1">
                     <span class="text-sm text-baia-muted">Total estimado</span>
                     <span id="cartModalTotal" class="font-serif text-2xl font-bold text-baia-goldLight">0 CVE</span>
                 </div>
 
                 <div class="flex gap-2.5">
-                    <button id="clearCartBtn" class="px-4 py-3 rounded-xl border border-baia-gold/35 text-baia-muted hover:text-baia-cream text-sm font-medium transition">
+                    <button
+                        id="clearCartBtn"
+                        class="px-4 py-3 rounded-xl border border-baia-gold/35 text-baia-muted hover:text-baia-cream hover:border-baia-gold/70 text-sm font-medium transition"
+                    >
                         Limpar
                     </button>
-                    <button id="sendWhatsappBtn" class="flex-1 px-5 py-3 rounded-xl bg-baia-gold hover:bg-baia-goldLight text-baia-bg font-semibold text-sm transition">
-                        Enviar pelo WhatsApp
+                    <button
+                        id="sendWhatsappBtn"
+                        class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-baia-gold hover:bg-baia-goldLight text-baia-bg font-semibold text-sm transition"
+                    >
+                        Enviar pedido pelo WhatsApp
                     </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ==================== MODAL: QR CODE DA MESA ==================== -->
+    <!-- ==================== MODAL: QR CODE DO CARDÁPIO ==================== -->
     <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-        <div class="bg-baia-surface w-full max-w-xs rounded-2xl gold-border-strong p-6 text-center shadow-2xl animate-fade-up">
+        <div id="qrPrintCard" class="bg-baia-surface w-full max-w-xs rounded-2xl gold-border-strong p-6 text-center shadow-2xl animate-fade-up">
             <h3 class="font-serif text-2xl text-baia-cream mb-1">Casinha dos Licores</h3>
-            <p class="text-xs text-baia-goldLight uppercase tracking-widest mb-5">QR Code · Mesa 01</p>
+            <p class="text-xs text-baia-goldLight uppercase tracking-widest mb-5">Cardápio Digital</p>
 
             <div class="bg-baia-cream p-4 rounded-2xl inline-block mb-4">
-                <svg class="w-40 h-40 text-baia-bg" viewBox="0 0 100 100" fill="currentColor" aria-label="QR Code da mesa">
+                <svg class="w-40 h-40 text-baia-bg" viewBox="0 0 100 100" fill="currentColor" aria-label="QR Code do cardápio digital">
                     <path d="M5 5h26v26H5zM10 10v16h16V10zM14 14h8v8h-8z"/>
                     <path d="M69 5h26v26H69zM74 10v16h16V10zM78 14h8v8h-8z"/>
                     <path d="M5 69h26v26H5zM10 74v16h16V74zM14 78h8v8h-8z"/>
@@ -268,10 +300,15 @@
                 </svg>
             </div>
 
-            <p class="text-xs text-baia-muted mb-5">Aponte a câmara para abrir este cardápio na mesa.</p>
-            <button id="closeQrBtn" class="w-full py-2.5 rounded-xl bg-baia-gold text-baia-bg font-semibold text-sm hover:bg-baia-goldLight transition">
-                Fechar
-            </button>
+            <p class="text-xs text-baia-muted mb-5">Aponte a câmara para abrir o cardápio digital.</p>
+            <div class="no-print flex flex-col gap-2">
+                <button id="printQrBtn" class="w-full py-2.5 rounded-xl bg-baia-gold text-baia-bg font-semibold text-sm hover:bg-baia-goldLight transition">
+                    Imprimir QR Code
+                </button>
+                <button id="closeQrBtn" class="w-full py-2 rounded-xl border border-baia-gold/35 text-baia-muted hover:text-baia-cream text-xs font-medium transition">
+                    Fechar
+                </button>
+            </div>
         </div>
     </div>
 
@@ -628,7 +665,7 @@
             });
             lines.push('', `*Total:* ${total > 0 ? total.toLocaleString('pt-PT') + ' CVE' : 'A consultar'}`);
             if (notes) lines.push(`*Observações:* ${notes}`);
-            window.open(`https://wa.me/2389716773?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+            window.open(`https://wa.me/2389212723?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
         }
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -674,6 +711,7 @@
             const closeQr = () => { qrModal.classList.add('hidden'); qrModal.classList.remove('flex'); };
             document.getElementById('openQrBtn').addEventListener('click', () => { qrModal.classList.remove('hidden'); qrModal.classList.add('flex'); });
             document.getElementById('closeQrBtn').addEventListener('click', closeQr);
+            document.getElementById('printQrBtn').addEventListener('click', () => window.print());
             qrModal.addEventListener('click', (e) => { if (e.target === qrModal) closeQr(); });
         });
     </script>
