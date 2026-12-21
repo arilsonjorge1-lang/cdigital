@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casinha dos Licores | Cardápio Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        baia: {
+                            bg: '#28180E',
+                            surface: '#3A2315',
+                            surfaceLight: '#4A2D1B',
+                            gold: '#C6873B',
+                            goldLight: '#E5B26A',
+                            goldDark: '#8C5B23',
+                            cream: '#F5DFB8',
+                            muted: '#C8AE8A'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #28180E;
+            color: #F5DFB8;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .gold-border {
+            border: 1px solid rgba(198, 135, 59, 0.34);
+        }
+
+        .gold-border-strong {
+            border: 1px solid rgba(198, 135, 59, 0.65);
+        }
+
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(198, 135, 59, 0.65), transparent);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .hero-pattern {
+            background-color: #28180E;
+            background-image:
+                radial-gradient(circle at 18% 20%, rgba(198, 135, 59, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 82% 80%, rgba(168, 75, 46, 0.10) 0%, transparent 45%);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.3s ease forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased pb-28">
+
+    <!-- ==================== CABEÇALHO ==================== -->
+    <header class="hero-pattern pt-9 pb-7 px-4 sm:px-6 border-b border-baia-gold/25">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="flex justify-center mb-4">
+                <img
+                    src="logo.jpeg"
+                    alt="Logótipo Casinha dos Licores"
+                    class="w-28 h-36 sm:w-32 sm:h-40 object-cover rounded-2xl border border-baia-gold/50 shadow-lg shadow-black/40"
+                    onerror="this.style.display='none'"
+                >
+            </div>
+            <p class="text-[11px] uppercase tracking-[0.26em] text-baia-gold mb-2 font-medium">
+                Mindelo · São Vicente
+            </p>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-baia-cream mb-2">
+                Casinha dos Licores
+            </h1>
+            <p class="font-serif italic text-baia-goldLight text-base sm:text-lg mb-4">
+                Cozinha Local, Tapas, Cocktails &amp; Licores Artesanais
+            </p>
+            <div class="gold-divider max-w-xs mx-auto mb-4"></div>
+            <p class="text-xs sm:text-sm text-baia-muted">
+                Rua Cristiano Sena Barcelos · Tel: 971 67 73
+            </p>
+        </div>
+    </header>
+
+    <!-- ==================== BUSCA E FILTROS ==================== -->
+    <nav class="sticky top-0 z-30 bg-baia-bg/95 backdrop-blur-md border-b border-baia-gold/20 py-3 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto space-y-2.5">
+            <div class="relative">
+                <svg class="w-4 h-4 text-baia-gold/80 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="Buscar artigo ou referência..."
+                    class="w-full bg-baia-surface text-baia-cream placeholder-baia-muted/70 text-sm rounded-xl pl-10 pr-10 py-2.5 border border-baia-gold/25 focus:outline-none focus:border-baia-gold transition"
+                >
+                <button
+                    id="clearSearchBtn"
+                    aria-label="Limpar busca"
+                    class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-baia-muted hover:text-baia-gold p-1"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M18 6 6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+            <div id="quickFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+        </div>
+    </nav>
+
+    <!-- ==================== CONTEÚDO ==================== -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-8">
+        <div class="flex items-center justify-between mb-6 text-xs text-baia-muted">
+            <span id="resultsCount">A mostrar todos os artigos</span>
+            <span>Preços em <strong class="text-baia-goldLight font-medium">CVE</strong></span>
+        </div>
+
+        <div id="menuContainer" class="space-y-9"></div>
+
+        <div id="emptyState" class="hidden text-center py-14 px-4 bg-baia-surface/50 rounded-2xl gold-border">
+            <h3 class="font-serif text-xl text-baia-cream mb-1">Nenhum artigo encontrado</h3>
+            <p class="text-sm text-baia-muted mb-5">Tente outro termo ou limpe os filtros.</p>
+            <button id="resetFiltersBtn" class="px-5 py-2.5 rounded-xl bg-baia-gold text-baia-bg font-medium text-sm hover:bg-baia-goldLight transition">
+                Limpar filtros
+            </button>
+        </div>
+    </main>
+
+    <!-- ==================== RODAPÉ ==================== -->
+    <footer class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-10 border-t border-baia-gold/20 text-center space-y-4">
+        <p class="text-xs text-baia-muted">
+            Casinha dos Licores · Rua Cristiano Sena Barcelos · Tel: 971 67 73
+        </p>
+        <div>
+            <button
+                id="openQrBtn"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-baia-gold/40 text-baia-goldLight text-xs hover:bg-baia-gold/10 transition"
+            >
+                Ver QR Code da Mesa
+            </button>
+        </div>
+        <p class="text-[11px] text-baia-muted/70">
+            © 2026 Casinha dos Licores · Mindelo, Cabo Verde.
+        </p>
+    </footer>
+
+    <!-- ==================== BARRA FLUTUANTE DO PEDIDO ==================== -->
+    <div id="floatingCartBar" class="fixed bottom-0 inset-x-0 z-40 px-4 pb-4 pt-2 pointer-events-none translate-y-full opacity-0 transition-all duration-300">
+        <div class="max-w-4xl mx-auto pointer-events-auto">
+            <button
+                id="openCartBtn"
+                class="w-full bg-baia-gold hover:bg-baia-goldLight text-baia-bg rounded-2xl px-4 sm:px-6 py-3.5 shadow-2xl shadow-black/60 flex items-center justify-between transition"
+            >
+                <div class="flex items-center gap-3">
+                    <span id="cartBadgeCount" class="w-7 h-7 rounded-full bg-baia-bg text-baia-goldLight text-xs font-bold flex items-center justify-center">0</span>
+                    <div class="text-left">
+                        <p class="text-xs uppercase tracking-wider font-semibold opacity-80 leading-tight">Ver pedido</p>
+                        <p id="cartSummaryLabel" class="text-sm font-bold leading-tight">0 itens selecionados</p>
+                    </div>
+                </div>
+                <span id="cartTotalBar" class="font-serif text-lg sm:text-xl font-bold">0 CVE</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: RESUMO DO PEDIDO ==================== -->
+    <div id="cartModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
+        <div class="bg-baia-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl gold-border-strong max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-fade-up">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-baia-gold/20">
+                <h2 class="font-serif text-2xl text-baia-cream">Seu Pedido</h2>
+                <button id="closeCartBtn" class="p-2 rounded-full text-baia-muted hover:text-baia-gold transition" aria-label="Fechar">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M18 6 6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="cartItemsList" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>
+
+            <div class="px-5 py-4 border-t border-baia-gold/20 bg-baia-bg/65 space-y-4">
+                <div>
+                    <label for="orderNotes" class="block text-xs text-baia-muted mb-1">Observações (opcional)</label>
+                    <input
+                        id="orderNotes"
+                        type="text"
+                        placeholder="Ex.: Mesa 03 · Sem gelo"
+                        class="w-full bg-baia-surface text-baia-cream placeholder-baia-muted/60 text-sm rounded-xl px-3.5 py-2 border border-baia-gold/25 focus:outline-none focus:border-baia-gold"
+                    >
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <span class="text-sm text-baia-muted">Total estimado</span>
+                    <span id="cartModalTotal" class="font-serif text-2xl font-bold text-baia-goldLight">0 CVE</span>
+                </div>
+
+                <div class="flex gap-2.5">
+                    <button id="clearCartBtn" class="px-4 py-3 rounded-xl border border-baia-gold/35 text-baia-muted hover:text-baia-cream text-sm font-medium transition">
+                        Limpar
+                    </button>
+                    <button id="sendWhatsappBtn" class="flex-1 px-5 py-3 rounded-xl bg-baia-gold hover:bg-baia-goldLight text-baia-bg font-semibold text-sm transition">
+                        Enviar pelo WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: QR CODE DA MESA ==================== -->
+    <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="bg-baia-surface w-full max-w-xs rounded-2xl gold-border-strong p-6 text-center shadow-2xl animate-fade-up">
+            <h3 class="font-serif text-2xl text-baia-cream mb-1">Casinha dos Licores</h3>
+            <p class="text-xs text-baia-goldLight uppercase tracking-widest mb-5">QR Code · Mesa 01</p>
+
+            <div class="bg-baia-cream p-4 rounded-2xl inline-block mb-4">
+                <svg class="w-40 h-40 text-baia-bg" viewBox="0 0 100 100" fill="currentColor" aria-label="QR Code da mesa">
+                    <path d="M5 5h26v26H5zM10 10v16h16V10zM14 14h8v8h-8z"/>
+                    <path d="M69 5h26v26H69zM74 10v16h16V10zM78 14h8v8h-8z"/>
+                    <path d="M5 69h26v26H5zM10 74v16h16V74zM14 78h8v8h-8z"/>
+                    <rect x="37" y="7" width="6" height="6"/><rect x="49" y="7" width="6" height="6"/>
+                    <rect x="43" y="13" width="6" height="6"/><rect x="55" y="13" width="6" height="6"/>
+                    <rect x="37" y="19" width="12" height="6"/><rect x="55" y="25" width="6" height="6"/>
+                    <rect x="7" y="37" width="6" height="6"/><rect x="19" y="37" width="12" height="6"/>
+                    <rect x="37" y="37" width="6" height="12"/><rect x="49" y="37" width="12" height="6"/>
+                    <rect x="67" y="37" width="6" height="6"/><rect x="79" y="37" width="12" height="6"/>
+                    <rect x="13" y="49" width="6" height="6"/><rect x="25" y="49" width="6" height="12"/>
+                    <rect x="43" y="49" width="12" height="12"/><rect x="61" y="49" width="12" height="6"/>
+                    <rect x="85" y="49" width="6" height="12"/><rect x="7" y="55" width="6" height="6"/>
+                    <rect x="37" y="61" width="6" height="6"/><rect x="73" y="61" width="6" height="6"/>
+                    <rect x="37" y="73" width="12" height="6"/><rect x="55" y="67" width="6" height="12"/>
+                    <rect x="67" y="73" width="12" height="6"/><rect x="85" y="67" width="6" height="6"/>
+                    <rect x="37" y="85" width="6" height="6"/><rect x="49" y="85" width="12" height="6"/>
+                    <rect x="67" y="85" width="6" height="6"/><rect x="79" y="79" width="12" height="12"/>
+                </svg>
+            </div>
+
+            <p class="text-xs text-baia-muted mb-5">Aponte a câmara para abrir este cardápio na mesa.</p>
+            <button id="closeQrBtn" class="w-full py-2.5 rounded-xl bg-baia-gold text-baia-bg font-semibold text-sm hover:bg-baia-goldLight transition">
+                Fechar
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST ==================== -->
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 -translate-y-3 transition-all duration-300">
+        <div class="bg-baia-surfaceLight gold-border-strong text-baia-cream text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-baia-gold"></span>
+            <span id="toastMessage">Item adicionado ao pedido</span>
+        </div>
+    </div>
+
+    <script>
+        const menuCategories = [
+            { id: 'todos', label: 'Todos' },
+            { id: 'vegetariano', label: 'Vegetariano' },
+            { id: 'petiscos', label: 'Petiscos' },
+            { id: 'lanches', label: 'Lanches' },
+            { id: 'refeicoes', label: 'Refeições' },
+            { id: 'sopas', label: 'Sopas' },
+            { id: 'sobremesas', label: 'Sobremesas' },
+            { id: 'bebidas', label: 'Bebidas sem Álcool' },
+            { id: 'cervejas', label: 'Cervejas' },
+            { id: 'cocktails', label: 'Cocktails' },
+            { id: 'licores', label: 'Licores & Destilados' },
+            { id: 'vinhos', label: 'Vinhos' }
+        ];
+
+        const dietaryFilters = [
+            { id: 'vegetariano', label: 'Vegetariano' },
+            { id: 'presunto', label: 'Contém presunto' },
+            { id: 'sem-alcool', label: 'Sem álcool' },
+            { id: 'artesanal', label: 'Artesanal' }
+        ];
+
+        const menuItems = [
+            { id: 'pveg001', ref: 'PVEG001', category: 'vegetariano', categoryTitle: 'Vegetariano', name: 'Salada com presunto', price: 0, description: 'Salada fresca da casa. Atenção: contém presunto (não vegetariano).', badges: ['presunto'] },
+            { id: 'pveg002', ref: 'PVEG002', category: 'vegetariano', categoryTitle: 'Vegetariano', name: 'Salada vegetariana', price: 0, description: 'Seleção de folhas verdes, legumes frescos e tempero suave.', badges: ['vegetariano'] },
+            { id: 'pveg003', ref: 'PVEG003', category: 'vegetariano', categoryTitle: 'Vegetariano', name: 'Tosta vegetariana', price: 0, description: 'Pão tostado recheado com vegetais grelhados e ervas.', badges: ['vegetariano'] },
+            { id: 'pveg004', ref: 'PVEG004', category: 'vegetariano', categoryTitle: 'Vegetariano', name: 'Crepe vegetariano', price: 0, description: 'Crepe leve recheado com legumes da estação.', badges: ['vegetariano'] },
+            { id: 'pveg005', ref: 'PVEG005', category: 'vegetariano', categoryTitle: 'Vegetariano', name: 'Hambúrguer vegetariano', price: 0, description: 'Hambúrguer vegetal grelhado no pão artesanal com acompanhamentos.', badges: ['vegetariano'] },
+
+            { id: 'ppet001', ref: 'PPET001', category: 'petiscos', categoryTitle: 'Petiscos', name: 'Chamuças de carne (2 unid.)', price: 0, description: 'Massa estaladiça recheada com carne temperada.', badges: [] },
+            { id: 'ppet002', ref: 'PPET002', category: 'petiscos', categoryTitle: 'Petiscos', name: 'Chamuças de frango (2 unid.)', price: 0, description: 'Clássicas chamuças estaladiças de frango.', badges: [] },
+            { id: 'ppet003', ref: 'PPET003', category: 'petiscos', categoryTitle: 'Petiscos', name: 'Pataniscas de bacalhau', price: 0, description: 'Pataniscas tradicionais de bacalhau douradas na hora.', badges: [] },
+            { id: 'ppet004', ref: 'PPET004', category: 'petiscos', categoryTitle: 'Petiscos', name: 'Pastéis de atum', price: 0, description: 'Pastéis artesanais recheados com atum temperado.', badges: [] },
+            { id: 'ppet005', ref: 'PPET005', category: 'petiscos', categoryTitle: 'Petiscos', name: 'Tábua de enchidos e queijos', price: 0, description: 'Seleção para partilhar com pão e acompanhamentos.', badges: [] },
+            { id: 'ppet006', ref: 'PPET006', category: 'petiscos', categoryTitle: 'Petiscos', name: 'Amendoins / tremoços', price: 0, description: 'Petisco rápido para acompanhar a bebida.', badges: ['vegetariano'] },
+
+            { id: 'plan001', ref: 'PLAN001', category: 'lanches', categoryTitle: 'Lanches', name: 'Tosta mista', price: 0, description: 'Tosta clássica quentinha.', badges: [] },
+            { id: 'plan002', ref: 'PLAN002', category: 'lanches', categoryTitle: 'Lanches', name: 'Tosta de atum', price: 0, description: 'Tosta recheada com preparado de atum.', badges: [] },
+            { id: 'plan003', ref: 'PLAN003', category: 'lanches', categoryTitle: 'Lanches', name: 'Sandes de frango', price: 0, description: 'Sandes leve de frango desfiado.', badges: [] },
+            { id: 'plan004', ref: 'PLAN004', category: 'lanches', categoryTitle: 'Lanches', name: 'Hambúrguer da casa', price: 0, description: 'Hambúrguer artesanal com molho da casa.', badges: [] },
+            { id: 'plan005', ref: 'PLAN005', category: 'lanches', categoryTitle: 'Lanches', name: 'Prego no pão', price: 0, description: 'Bife temperado servido em pão fresco.', badges: [] },
+
+            { id: 'pref001', ref: 'PREF001', category: 'refeicoes', categoryTitle: 'Refeições', name: 'Cachupa tradicional', price: 0, description: 'Receita cabo-verdiana cozinhada lentamente.', badges: [] },
+            { id: 'pref002', ref: 'PREF002', category: 'refeicoes', categoryTitle: 'Refeições', name: 'Peixe grelhado do dia', price: 0, description: 'Peixe fresco grelhado com acompanhamentos.', badges: [] },
+            { id: 'pref003', ref: 'PREF003', category: 'refeicoes', categoryTitle: 'Refeições', name: 'Frango grelhado', price: 0, description: 'Peito ou coxa marinada e grelhada na hora.', badges: [] },
+            { id: 'pref004', ref: 'PREF004', category: 'refeicoes', categoryTitle: 'Refeições', name: 'Bife à casa', price: 0, description: 'Bife grelhado com molho da casa.', badges: [] },
+
+            { id: 'psop001', ref: 'PSOP001', category: 'sopas', categoryTitle: 'Sopas', name: 'Sopa do dia', price: 0, description: 'Preparada diariamente com ingredientes frescos.', badges: [] },
+            { id: 'psop002', ref: 'PSOP002', category: 'sopas', categoryTitle: 'Sopas', name: 'Caldo de peixe', price: 0, description: 'Caldo aromático de inspiração costeira.', badges: [] },
+
+            { id: 'psob001', ref: 'PSOB001', category: 'sobremesas', categoryTitle: 'Sobremesas', name: 'Pudim caseiro', price: 0, description: 'Sobremesa tradicional com calda de caramelo.', badges: ['artesanal'] },
+            { id: 'psob002', ref: 'PSOB002', category: 'sobremesas', categoryTitle: 'Sobremesas', name: 'Mousse da casa', price: 0, description: 'Textura leve e cremosa.', badges: ['artesanal'] },
+            { id: 'psob003', ref: 'PSOB003', category: 'sobremesas', categoryTitle: 'Sobremesas', name: 'Doce de papaia / fruta', price: 0, description: 'Doce tradicional de fruta.', badges: ['artesanal', 'vegetariano'] },
+
+            { id: 'bbna001', ref: 'BBNA001', category: 'bebidas', categoryTitle: 'Bebidas sem Álcool', name: 'Água mineral', price: 0, description: 'Sem gás ou com gás.', badges: ['sem-alcool'] },
+            { id: 'bbna002', ref: 'BBNA002', category: 'bebidas', categoryTitle: 'Bebidas sem Álcool', name: 'Refrigerante / Sumo em lata', price: 0, description: 'Servido bem fresco.', badges: ['sem-alcool'] },
+            { id: 'bbna003', ref: 'BBNA003', category: 'bebidas', categoryTitle: 'Bebidas sem Álcool', name: 'Sumo natural', price: 0, description: 'Preparado com fruta da época.', badges: ['sem-alcool'] },
+            { id: 'bbna004', ref: 'BBNA004', category: 'bebidas', categoryTitle: 'Bebidas sem Álcool', name: 'Limonada da casa', price: 0, description: 'Refrescante com limão natural.', badges: ['sem-alcool'] },
+            { id: 'bbna005', ref: 'BBNA005', category: 'bebidas', categoryTitle: 'Bebidas sem Álcool', name: 'Café expresso', price: 0, description: 'Tirado na hora.', badges: ['sem-alcool'] },
+            { id: 'bbna006', ref: 'BBNA006', category: 'bebidas', categoryTitle: 'Bebidas sem Álcool', name: 'Chá / Infusão', price: 0, description: 'Opções quentes ou frias.', badges: ['sem-alcool'] },
+
+            { id: 'bcer001', ref: 'BCER001', category: 'cervejas', categoryTitle: 'Cervejas', name: 'Strela (garrafa)', price: 0, description: 'Cerveja cabo-verdiana bem gelada.', badges: [] },
+            { id: 'bcer002', ref: 'BCER002', category: 'cervejas', categoryTitle: 'Cervejas', name: 'Cerveja importada', price: 0, description: 'Seleção em garrafa.', badges: [] },
+            { id: 'bcer003', ref: 'BCER003', category: 'cervejas', categoryTitle: 'Cervejas', name: 'Cerveja sem álcool', price: 0, description: 'Alternativa refrescante sem álcool.', badges: ['sem-alcool'] },
+
+            { id: 'bcok001', ref: 'BCOK001', category: 'cocktails', categoryTitle: 'Cocktails', name: 'Caipirinha / Caipiroska', price: 0, description: 'Preparada na hora com fruta fresca.', badges: [] },
+            { id: 'bcok002', ref: 'BCOK002', category: 'cocktails', categoryTitle: 'Cocktails', name: 'Mojito', price: 0, description: 'Hortelã fresca, lima e gelo picado.', badges: [] },
+            { id: 'bcok003', ref: 'BCOK003', category: 'cocktails', categoryTitle: 'Cocktails', name: 'Ponche da casa', price: 0, description: 'Receita especial da Casinha dos Licores.', badges: ['artesanal'] },
+            { id: 'bcok004', ref: 'BCOK004', category: 'cocktails', categoryTitle: 'Cocktails', name: 'Cocktail sem álcool', price: 0, description: 'Opção frutada e refrescante.', badges: ['sem-alcool'] },
+
+            { id: 'blic001', ref: 'BLIC001', category: 'licores', categoryTitle: 'Licores & Destilados', name: 'Licor artesanal de maracujá', price: 0, description: 'Produção artesanal da casa.', badges: ['artesanal'] },
+            { id: 'blic002', ref: 'BLIC002', category: 'licores', categoryTitle: 'Licores & Destilados', name: 'Licor artesanal de coco', price: 0, description: 'Aromático e cremoso.', badges: ['artesanal'] },
+            { id: 'blic003', ref: 'BLIC003', category: 'licores', categoryTitle: 'Licores & Destilados', name: 'Licor artesanal de café', price: 0, description: 'Notas intensas de café torrado.', badges: ['artesanal'] },
+            { id: 'blic004', ref: 'BLIC004', category: 'licores', categoryTitle: 'Licores & Destilados', name: 'Licor artesanal de gengibre', price: 0, description: 'Toque picante e tradicional.', badges: ['artesanal'] },
+            { id: 'blic005', ref: 'BLIC005', category: 'licores', categoryTitle: 'Licores & Destilados', name: 'Licor artesanal de tamarindo', price: 0, description: 'Equilíbrio doce e ácido.', badges: ['artesanal'] },
+            { id: 'blic006', ref: 'BLIC006', category: 'licores', categoryTitle: 'Licores & Destilados', name: 'Licor artesanal de banana', price: 0, description: 'Doce suave de fruta madura.', badges: ['artesanal'] },
+            { id: 'blic007', ref: 'BLIC007', category: 'licores', categoryTitle: 'Licores & Destilados', name: 'Licor artesanal de manga', price: 0, description: 'Perfume tropical intenso.', badges: ['artesanal'] },
+            { id: 'blic008', ref: 'BLIC008', category: 'licores', categoryTitle: 'Licores & Destilados', name: 'Licor artesanal de ananás', price: 0, description: 'Fresco e frutado.', badges: ['artesanal'] },
+            { id: 'blic009', ref: 'BLIC009', category: 'licores', categoryTitle: 'Licores & Destilados', name: 'Licor artesanal de morango', price: 0, description: 'Clássico frutado da casa.', badges: ['artesanal'] },
+            { id: 'blic010', ref: 'BLIC010', category: 'licores', categoryTitle: 'Licores & Destilados', name: 'Licor artesanal de chocolate', price: 0, description: 'Encorpado e envolvente.', badges: ['artesanal'] },
+            { id: 'blic011', ref: 'BLIC011', category: 'licores', categoryTitle: 'Licores & Destilados', name: 'Licor artesanal de canela', price: 0, description: 'Especiado e reconfortante.', badges: ['artesanal'] },
+            { id: 'blic012', ref: 'BLIC012', category: 'licores', categoryTitle: 'Licores & Destilados', name: 'Licor artesanal de hortelã', price: 0, description: 'Final fresco e digestivo.', badges: ['artesanal'] },
+            { id: 'blic013', ref: 'BLIC013', category: 'licores', categoryTitle: 'Licores & Destilados', name: 'Licor artesanal de papaia', price: 0, description: 'Edição da casa.', badges: ['artesanal'] },
+            { id: 'blic014', ref: 'BLIC014', category: 'licores', categoryTitle: 'Licores & Destilados', name: 'Grogue tradicional', price: 0, description: 'Aguardente de cana-de-açúcar.', badges: [] },
+            { id: 'blic015', ref: 'BLIC015', category: 'licores', categoryTitle: 'Licores & Destilados', name: 'Grogue envelhecido', price: 0, description: 'Maturação em madeira.', badges: [] },
+            { id: 'blic016', ref: 'BLIC016', category: 'licores', categoryTitle: 'Licores & Destilados', name: 'Whisky / Gin (dose)', price: 0, description: 'Servido simples ou com gelo.', badges: [] },
+
+            { id: 'bvin001', ref: 'BVIN001', category: 'vinhos', categoryTitle: 'Vinhos', name: 'Vinho a copo (tinto / branco)', price: 0, description: 'Seleção da casa.', badges: [] },
+            { id: 'bvin002', ref: 'BVIN002', category: 'vinhos', categoryTitle: 'Vinhos', name: 'Garrafa de vinho da casa', price: 0, description: 'Ideal para partilhar à mesa.', badges: [] }
+        ];
+
+        const badgeMeta = {
+            'vegetariano': { label: 'Vegetariano', classes: 'bg-[#3D4E23]/60 text-[#DCE8C2] border-[#789248]/50' },
+            'presunto': { label: 'Contém presunto', classes: 'bg-[#A84B2E]/35 text-[#F6C8B8] border-[#D47A5A]/55' },
+            'sem-alcool': { label: 'Sem álcool', classes: 'bg-baia-gold/15 text-baia-goldLight border-baia-gold/45' },
+            'artesanal': { label: 'Artesanal', classes: 'bg-baia-surfaceLight text-baia-cream border-baia-gold/40' }
+        };
+
+        let activeCategory = 'todos';
+        let activeDietary = new Set();
+        let searchQuery = '';
+        let cart = {};
+        let toastTimer = null;
+
+        function formatCVE(value) {
+            return value > 0 ? `${value.toLocaleString('pt-PT')} CVE` : 'A consultar';
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('opacity-0', '-translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-3');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2000);
+        }
+
+        function renderCategoryTabs() {
+            const container = document.getElementById('categoryTabs');
+            container.innerHTML = menuCategories.map(cat => {
+                const isActive = activeCategory === cat.id;
+                return `<button data-cat="${cat.id}" class="cat-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition border ${
+                    isActive
+                        ? 'bg-baia-gold text-baia-bg border-baia-gold'
+                        : 'bg-baia-surface/70 text-baia-muted border-baia-gold/20 hover:border-baia-gold/60 hover:text-baia-cream'
+                }">${cat.label}</button>`;
+            }).join('');
+
+            container.querySelectorAll('.cat-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCategory = btn.dataset.cat;
+                    renderCategoryTabs();
+                    renderMenu();
+                });
+            });
+        }
+
+        function renderQuickFilters() {
+            const container = document.getElementById('quickFilters');
+            container.innerHTML = `<span class="text-[11px] uppercase tracking-wider text-baia-muted shrink-0 mr-1">Filtrar:</span>` +
+                dietaryFilters.map(f => {
+                    const isActive = activeDietary.has(f.id);
+                    return `<button data-filter="${f.id}" class="diet-tab shrink-0 px-3 py-1 rounded-full text-[11px] sm:text-xs transition border ${
+                        isActive
+                            ? 'bg-baia-gold/20 text-baia-goldLight border-baia-gold'
+                            : 'bg-transparent text-baia-muted border-baia-gold/20 hover:border-baia-gold/50 hover:text-baia-cream'
+                    }">${f.label}</button>`;
+                }).join('');
+
+            container.querySelectorAll('.diet-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.filter;
+                    activeDietary.has(id) ? activeDietary.delete(id) : activeDietary.add(id);
+                    renderQuickFilters();
+                    renderMenu();
+                });
+            });
+        }
+
+        function getFilteredItems() {
+            const q = searchQuery.trim().toLowerCase();
+            return menuItems.filter(item => {
+                if (activeCategory !== 'todos' && item.category !== activeCategory) return false;
+                if (activeDietary.size > 0) {
+                    for (const f of activeDietary) {
+                        if (!item.badges.includes(f)) return false;
+                    }
+                }
+                if (q) {
+                    const hay = `${item.name} ${item.ref} ${item.description} ${item.categoryTitle}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+        }
+
+        function renderMenu() {
+            const filtered = getFilteredItems();
+            const container = document.getElementById('menuContainer');
+            const emptyState = document.getElementById('emptyState');
+            const countLabel = document.getElementById('resultsCount');
+
+            countLabel.textContent = filtered.length === menuItems.length
+                ? `A mostrar todos os ${filtered.length} artigos`
+                : `${filtered.length} ${filtered.length === 1 ? 'artigo encontrado' : 'artigos encontrados'}`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            const grouped = new Map();
+            filtered.forEach(item => {
+                if (!grouped.has(item.category)) {
+                    grouped.set(item.category, { title: item.categoryTitle, items: [] });
+                }
+                grouped.get(item.category).items.push(item);
+            });
+
+            let html = '';
+            grouped.forEach(({ title, items }) => {
+                html += `
+                    <section class="animate-fade-up">
+                        <div class="flex items-center gap-4 mb-4">
+                            <h2 class="font-serif text-2xl sm:text-3xl text-baia-cream whitespace-nowrap">${title}</h2>
+                            <div class="flex-1 h-px bg-gradient-to-r from-baia-gold/50 to-transparent"></div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${items.map(renderItemCard).join('')}
+                        </div>
+                    </section>
+                `;
+            });
+
+            container.innerHTML = html;
+            container.querySelectorAll('[data-add]').forEach(btn => btn.addEventListener('click', () => addToCart(btn.dataset.add)));
+            container.querySelectorAll('[data-dec]').forEach(btn => btn.addEventListener('click', () => decrementFromCart(btn.dataset.dec)));
+        }
+
+        function renderItemCard(item) {
+            const qty = cart[item.id] || 0;
+            const badgesHtml = item.badges.map(b => {
+                const meta = badgeMeta[b];
+                return meta ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium border ${meta.classes}">${meta.label}</span>` : '';
+            }).join('');
+
+            const actionHtml = qty === 0
+                ? `<button data-add="${item.id}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-baia-gold/55 text-baia-goldLight hover:bg-baia-gold hover:text-baia-bg text-xs font-semibold transition">+ Adicionar</button>`
+                : `<div class="inline-flex items-center gap-2 bg-baia-bg rounded-xl border border-baia-gold/60 p-0.5">
+                        <button data-dec="${item.id}" class="w-7 h-7 rounded-lg text-baia-goldLight hover:bg-baia-gold/20 flex items-center justify-center font-bold" aria-label="Remover um">−</button>
+                        <span class="w-5 text-center text-xs font-semibold text-baia-cream">${qty}</span>
+                        <button data-add="${item.id}" class="w-7 h-7 rounded-lg bg-baia-gold text-baia-bg hover:bg-baia-goldLight flex items-center justify-center font-bold" aria-label="Adicionar mais um">+</button>
+                   </div>`;
+
+            return `
+                <article class="bg-baia-surface/85 rounded-2xl p-4 sm:p-5 gold-border flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-1">
+                            <h3 class="font-serif text-lg sm:text-xl text-baia-cream leading-snug">${item.name}</h3>
+                            <span class="font-serif text-sm sm:text-base text-baia-goldLight font-semibold whitespace-nowrap shrink-0">${formatCVE(item.price)}</span>
+                        </div>
+                        <p class="text-[10px] uppercase tracking-wider text-baia-muted/75 mb-2">Ref: ${item.ref}</p>
+                        ${badgesHtml ? `<div class="flex flex-wrap gap-1.5 mb-2.5">${badgesHtml}</div>` : ''}
+                        <p class="text-xs sm:text-sm text-baia-muted leading-relaxed">${item.description}</p>
+                    </div>
+                    <div class="flex items-center justify-end pt-1">${actionHtml}</div>
+                </article>
+            `;
+        }
+
+        function addToCart(id) {
+            const item = menuItems.find(i => i.id === id);
+            if (!item) return;
+            cart[id] = (cart[id] || 0) + 1;
+            updateCartUI();
+            renderMenu();
+            if (cart[id] === 1) showToast(`Adicionado: ${item.name}`);
+        }
+
+        function decrementFromCart(id) {
+            if (!cart[id]) return;
+            cart[id] -= 1;
+            if (cart[id] <= 0) delete cart[id];
+            updateCartUI();
+            renderMenu();
+            renderCartModalItems();
+        }
+
+        function getCartTotals() {
+            let count = 0;
+            let total = 0;
+            Object.entries(cart).forEach(([id, qty]) => {
+                const item = menuItems.find(i => i.id === id);
+                if (item) {
+                    count += qty;
+                    total += item.price * qty;
+                }
+            });
+            return { count, total };
+        }
+
+        function updateCartUI() {
+            const { count, total } = getCartTotals();
+            const bar = document.getElementById('floatingCartBar');
+            document.getElementById('cartBadgeCount').textContent = count;
+            document.getElementById('cartSummaryLabel').textContent = `${count} ${count === 1 ? 'item selecionado' : 'itens selecionados'}`;
+            const formatted = total > 0 ? `${total.toLocaleString('pt-PT')} CVE` : 'A consultar';
+            document.getElementById('cartTotalBar').textContent = formatted;
+            document.getElementById('cartModalTotal').textContent = formatted;
+
+            if (count > 0) {
+                bar.classList.remove('translate-y-full', 'opacity-0');
+                bar.classList.add('translate-y-0', 'opacity-100');
+            } else {
+                bar.classList.add('translate-y-full', 'opacity-0');
+                bar.classList.remove('translate-y-0', 'opacity-100');
+            }
+        }
+
+        function renderCartModalItems() {
+            const list = document.getElementById('cartItemsList');
+            const entries = Object.entries(cart);
+            if (entries.length === 0) {
+                list.innerHTML = `<div class="text-center py-8 text-baia-muted text-sm">Seu pedido está vazio.</div>`;
+                return;
+            }
+            list.innerHTML = entries.map(([id, qty]) => {
+                const item = menuItems.find(i => i.id === id);
+                if (!item) return '';
+                return `
+                    <div class="flex items-center justify-between gap-3 bg-baia-bg/60 rounded-xl p-3 border border-baia-gold/20">
+                        <div class="min-w-0">
+                            <p class="font-serif text-base text-baia-cream truncate">${item.name}</p>
+                            <p class="text-xs text-baia-goldLight">${formatCVE(item.price)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button data-mdec="${item.id}" class="w-7 h-7 rounded-lg border border-baia-gold/40 text-baia-goldLight font-bold">−</button>
+                            <span class="w-5 text-center text-sm font-semibold text-baia-cream">${qty}</span>
+                            <button data-madd="${item.id}" class="w-7 h-7 rounded-lg bg-baia-gold text-baia-bg font-bold">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            list.querySelectorAll('[data-madd]').forEach(btn => btn.addEventListener('click', () => { addToCart(btn.dataset.madd); renderCartModalItems(); }));
+            list.querySelectorAll('[data-mdec]').forEach(btn => btn.addEventListener('click', () => decrementFromCart(btn.dataset.mdec)));
+        }
+
+        function sendOrderWhatsapp() {
+            const { count, total } = getCartTotals();
+            if (count === 0) return;
+            const notes = document.getElementById('orderNotes').value.trim();
+            const lines = ['*Olá, Casinha dos Licores! Pedido:*', ''];
+            Object.entries(cart).forEach(([id, qty]) => {
+                const item = menuItems.find(i => i.id === id);
+                if (item) lines.push(`• ${qty}x ${item.name} (${item.ref})`);
+            });
+            lines.push('', `*Total:* ${total > 0 ? total.toLocaleString('pt-PT') + ' CVE' : 'A consultar'}`);
+            if (notes) lines.push(`*Observações:* ${notes}`);
+            window.open(`https://wa.me/2389716773?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCategoryTabs();
+            renderQuickFilters();
+            renderMenu();
+            updateCartUI();
+
+            const searchInput = document.getElementById('searchInput');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+                renderMenu();
+            });
+            clearSearchBtn.addEventListener('click', () => {
+                searchQuery = '';
+                searchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+                renderMenu();
+            });
+
+            document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+                activeCategory = 'todos';
+                activeDietary.clear();
+                searchQuery = '';
+                searchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+                renderCategoryTabs();
+                renderQuickFilters();
+                renderMenu();
+            });
+
+            const cartModal = document.getElementById('cartModal');
+            const closeCart = () => { cartModal.classList.add('hidden'); cartModal.classList.remove('flex'); };
+            document.getElementById('openCartBtn').addEventListener('click', () => { renderCartModalItems(); cartModal.classList.remove('hidden'); cartModal.classList.add('flex'); });
+            document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+            cartModal.addEventListener('click', (e) => { if (e.target === cartModal) closeCart(); });
+            document.getElementById('clearCartBtn').addEventListener('click', () => { cart = {}; updateCartUI(); renderMenu(); renderCartModalItems(); closeCart(); showToast('Pedido limpo'); });
+            document.getElementById('sendWhatsappBtn').addEventListener('click', sendOrderWhatsapp);
+
+            const qrModal = document.getElementById('qrModal');
+            const closeQr = () => { qrModal.classList.add('hidden'); qrModal.classList.remove('flex'); };
+            document.getElementById('openQrBtn').addEventListener('click', () => { qrModal.classList.remove('hidden'); qrModal.classList.add('flex'); });
+            document.getElementById('closeQrBtn').addEventListener('click', closeQr);
+            qrModal.addEventListener('click', (e) => { if (e.target === qrModal) closeQr(); });
+        });
+    </script>
+</body>
+</html>
