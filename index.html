@@ -74,6 +74,58 @@
                 radial-gradient(circle at 82% 80%, rgba(168, 75, 46, 0.10) 0%, transparent 45%);
         }
 
+        /* ==================== MODO CLARO ==================== */
+        body.light-mode {
+            background-color: #FBF6EC;
+            color: #28180E;
+        }
+        body.light-mode .hero-pattern {
+            background-color: #F4EAD6;
+            background-image:
+                radial-gradient(circle at 18% 20%, rgba(198, 135, 59, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 82% 80%, rgba(140, 91, 35, 0.10) 0%, transparent 45%);
+        }
+        body.light-mode .bg-baia-bg,
+        body.light-mode .bg-baia-bg\/95,
+        body.light-mode .bg-baia-bg\/60 {
+            background-color: #FBF6EC !important;
+        }
+        body.light-mode .bg-baia-surface,
+        body.light-mode .bg-baia-surface\/85,
+        body.light-mode .bg-baia-surface\/70,
+        body.light-mode .bg-baia-surface\/50,
+        body.light-mode .bg-baia-surfaceLight {
+            background-color: #FFFFFF !important;
+        }
+        body.light-mode .text-baia-cream {
+            color: #28180E !important;
+        }
+        body.light-mode .text-baia-muted,
+        body.light-mode .text-baia-muted\/75,
+        body.light-mode .text-baia-muted\/70 {
+            color: #6B513B !important;
+        }
+        body.light-mode .text-baia-goldLight {
+            color: #8C5B23 !important;
+        }
+        body.light-mode .placeholder-baia-muted\/70::placeholder,
+        body.light-mode .placeholder-baia-muted\/60::placeholder {
+            color: #8C735B !important;
+        }
+        body.light-mode .gold-border {
+            border-color: rgba(140, 91, 35, 0.25);
+        }
+        body.light-mode .gold-border-strong {
+            border-color: rgba(140, 91, 35, 0.55);
+        }
+        body.light-mode .bg-baia-gold.text-baia-bg {
+            color: #FFFFFF !important;
+        }
+        body.light-mode #cartBadgeCount {
+            background-color: #28180E !important;
+            color: #F5DFB8 !important;
+        }
+
         @keyframes fadeUp {
             from {
                 opacity: 0;
@@ -115,8 +167,17 @@
 <body class="min-h-screen antialiased pb-28 w-full">
 
     <!-- ==================== CABEÇALHO ==================== -->
-    <header class="hero-pattern pt-8 pb-6 px-4 sm:px-6 lg:px-8 border-b border-baia-gold/25">
-        <div class="w-full max-w-6xl mx-auto text-center">
+    <header class="hero-pattern pt-8 pb-6 px-4 sm:px-6 lg:px-8 border-b border-baia-gold/25 relative">
+        <div class="w-full max-w-6xl mx-auto text-center relative">
+            <button
+                id="themeToggleBtn"
+                aria-label="Alternar modo claro e escuro"
+                title="Alternar tema"
+                class="absolute right-0 top-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-baia-gold/40 bg-baia-surface/70 text-baia-goldLight text-xs font-medium hover:bg-baia-gold/15 transition"
+            >
+                <span id="themeIcon" class="text-sm leading-none">☀️</span>
+                <span id="themeLabel" class="hidden sm:inline">Claro</span>
+            </button>
             <div class="flex justify-center mb-4">
                 <img
                     src="logo.jpeg"
@@ -673,6 +734,26 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            const themeToggleBtn = document.getElementById('themeToggleBtn');
+            const themeIcon = document.getElementById('themeIcon');
+            const themeLabel = document.getElementById('themeLabel');
+
+            const applyTheme = (mode) => {
+                const isLight = mode === 'light';
+                document.body.classList.toggle('light-mode', isLight);
+                themeIcon.textContent = isLight ? '🌙' : '☀️';
+                themeLabel.textContent = isLight ? 'Escuro' : 'Claro';
+            };
+
+            const savedTheme = localStorage.getItem('casinha_theme') || 'dark';
+            applyTheme(savedTheme);
+
+            themeToggleBtn.addEventListener('click', () => {
+                const nextTheme = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+                localStorage.setItem('casinha_theme', nextTheme);
+                applyTheme(nextTheme);
+            });
+
             renderCategoryTabs();
             renderQuickFilters();
             renderMenu();
