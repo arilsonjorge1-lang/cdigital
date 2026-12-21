@@ -35,6 +35,10 @@
     </script>
 
     <style>
+        html, body {
+            overflow-x: hidden;
+        }
+
         body {
             background-color: #28180E;
             color: #F5DFB8;
@@ -108,26 +112,26 @@
         }
     </style>
 </head>
-<body class="min-h-screen antialiased pb-28">
+<body class="min-h-screen antialiased pb-28 w-full">
 
     <!-- ==================== CABEÇALHO ==================== -->
-    <header class="hero-pattern pt-9 pb-7 px-4 sm:px-6 border-b border-baia-gold/25">
-        <div class="max-w-4xl mx-auto text-center">
+    <header class="hero-pattern pt-8 pb-6 px-4 sm:px-6 lg:px-8 border-b border-baia-gold/25">
+        <div class="w-full max-w-6xl mx-auto text-center">
             <div class="flex justify-center mb-4">
                 <img
                     src="logo.jpeg"
                     alt="Logótipo Casinha dos Licores"
-                    class="w-28 h-36 sm:w-32 sm:h-40 object-cover rounded-2xl border border-baia-gold/50 shadow-lg shadow-black/40"
+                    class="w-24 h-32 sm:w-28 sm:h-36 object-cover rounded-2xl border border-baia-gold/50 shadow-lg shadow-black/40"
                     onerror="this.style.display='none'"
                 >
             </div>
             <p class="text-[11px] uppercase tracking-[0.26em] text-baia-gold mb-2 font-medium">
                 Mindelo · São Vicente
             </p>
-            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-baia-cream mb-2">
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold text-baia-cream mb-2 break-words">
                 Casinha dos Licores
             </h1>
-            <p class="font-serif italic text-baia-goldLight text-base sm:text-lg mb-4">
+            <p class="font-serif italic text-baia-goldLight text-sm sm:text-lg mb-4">
                 Cozinha Local, Tapas, Cocktails &amp; Licores Artesanais
             </p>
             <div class="gold-divider max-w-xs mx-auto mb-4"></div>
@@ -138,8 +142,8 @@
     </header>
 
     <!-- ==================== BUSCA E FILTROS ==================== -->
-    <nav class="sticky top-0 z-30 bg-baia-bg/95 backdrop-blur-md border-b border-baia-gold/20 py-3 px-4 sm:px-6">
-        <div class="max-w-4xl mx-auto space-y-2.5">
+    <nav class="sticky top-0 z-30 bg-baia-bg/95 backdrop-blur-md border-b border-baia-gold/20 py-3 px-4 sm:px-6 lg:px-8">
+        <div class="w-full max-w-6xl mx-auto space-y-2.5">
             <div class="relative">
                 <svg class="w-4 h-4 text-baia-gold/80 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
@@ -161,16 +165,16 @@
                 </button>
             </div>
 
-            <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
-            <div id="quickFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+            <div id="categoryTabs" class="flex flex-wrap items-center gap-2"></div>
+            <div id="quickFilters" class="flex flex-wrap items-center gap-2"></div>
         </div>
     </nav>
 
     <!-- ==================== CONTEÚDO ==================== -->
-    <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-8">
-        <div class="flex items-center justify-between mb-6 text-xs text-baia-muted">
+    <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+        <div class="flex items-center justify-between gap-2 mb-6 text-xs text-baia-muted">
             <span id="resultsCount">A mostrar todos os artigos</span>
-            <span>Preços em <strong class="text-baia-goldLight font-medium">CVE</strong></span>
+            <span class="shrink-0">Preços em <strong class="text-baia-goldLight font-medium">CVE</strong></span>
         </div>
 
         <div id="menuContainer" class="space-y-9"></div>
@@ -185,7 +189,7 @@
     </main>
 
     <!-- ==================== RODAPÉ ==================== -->
-    <footer class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-10 border-t border-baia-gold/20 text-center space-y-4">
+    <footer class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 border-t border-baia-gold/20 text-center space-y-4">
         <p class="text-xs text-baia-muted">
             Casinha dos Licores · Rua Cristiano Sena Barcelos · Tel: 921 27 23
         </p>
@@ -203,8 +207,8 @@
     </footer>
 
     <!-- ==================== BARRA FLUTUANTE DO PEDIDO ==================== -->
-    <div id="floatingCartBar" class="fixed bottom-0 inset-x-0 z-40 px-4 pb-4 pt-2 pointer-events-none translate-y-full opacity-0 transition-all duration-300">
-        <div class="max-w-4xl mx-auto pointer-events-auto">
+    <div id="floatingCartBar" class="fixed bottom-0 inset-x-0 z-40 px-4 sm:px-6 lg:px-8 pb-4 pt-2 pointer-events-none translate-y-full opacity-0 transition-all duration-300">
+        <div class="w-full max-w-6xl mx-auto pointer-events-auto">
             <button
                 id="openCartBtn"
                 class="w-full bg-baia-gold hover:bg-baia-goldLight text-baia-bg rounded-2xl px-4 sm:px-6 py-3.5 shadow-2xl shadow-black/60 flex items-center justify-between transition"
@@ -528,12 +532,12 @@
             let html = '';
             grouped.forEach(({ title, items }) => {
                 html += `
-                    <section class="animate-fade-up">
+                    <section class="animate-fade-up w-full">
                         <div class="flex items-center gap-4 mb-4">
-                            <h2 class="font-serif text-2xl sm:text-3xl text-baia-cream whitespace-nowrap">${title}</h2>
+                            <h2 class="font-serif text-xl sm:text-2xl lg:text-3xl text-baia-cream whitespace-nowrap">${title}</h2>
                             <div class="flex-1 h-px bg-gradient-to-r from-baia-gold/50 to-transparent"></div>
                         </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
                             ${items.map(renderItemCard).join('')}
                         </div>
                     </section>
